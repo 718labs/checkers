@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Checkers — Two-Player Pass-and-Play</title>
+  <meta name="description" content="Modern, mobile-first client-only Checkers for two players. Pass-and-play, forced captures or kids mode, multi-jumps, kings, undo, and stats — no account, plays offline." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=20261223-check01" />
+  <link rel="stylesheet" href="src/styles/app.css?v=20261223-check01" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Checkers" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="mini-piece black"></i><i class="mini-piece white"></i></span>
+        <div><div class="brand-name">Checkers</div><div class="brand-sub">Two players, one board</div></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="stats-btn" class="icon-btn" aria-label="Statistics" title="Statistics">▦</button>
+        <button id="rules-btn" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Cycle theme" title="Theme">◐</button>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+      </div>
+    </header>
+
+    <section class="players" aria-label="Players and pieces">
+      <div class="player-card" id="card-black">
+        <span class="piece-chip black" aria-hidden="true"></span>
+        <input id="name-black" class="name-input" value="Black" maxlength="16" aria-label="Black player name" />
+        <span class="player-score" id="score-black">12</span>
+      </div>
+      <div class="turn-label" id="turn-label">Black to move</div>
+      <div class="player-card" id="card-white">
+        <span class="piece-chip white" aria-hidden="true"></span>
+        <input id="name-white" class="name-input" value="White" maxlength="16" aria-label="White player name" />
+        <span class="player-score" id="score-white">12</span>
+      </div>
+    </section>
+
+    <main class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Checkers board"></div>
+      <div id="over-overlay" class="overlay" hidden>
+        <p class="win-title" id="over-title">Game over</p>
+        <p class="win-detail" id="over-detail"></p>
+        <div class="win-actions">
+          <button id="rematch-btn" class="btn btn-primary">Rematch</button>
+          <button id="review-btn" class="btn btn-secondary">Review board</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="controls">
+      <div class="tool-row">
+        <button id="undo-btn" class="tool-btn">↩<span>Undo</span></button>
+        <button id="captures-btn" class="tool-btn" aria-pressed="true">⚔<span>Captures</span><em id="captures-state">Forced</em></button>
+        <button id="endturn-btn" class="tool-btn" hidden>✓<span>End turn</span></button>
+        <button id="restart-btn" class="tool-btn">⟲<span>Restart</span></button>
+      </div>
+      <div class="tool-row secondary">
+        <button id="draw-btn" class="tool-btn">½<span>Draw</span></button>
+        <button id="resign-btn" class="tool-btn">⚑<span>Resign</span></button>
+      </div>
+      <details class="history-box">
+        <summary>Move history <span id="move-count"></span></summary>
+        <ol id="history" class="history"></ol>
+      </details>
+    </section>
+
+    <footer class="foot">Client-only — game and stats stay in your browser.</footer>
+  </div>
+
+  <dialog id="rules-dialog" class="sheet">
+    <h2>How to play</h2>
+    <p>Two players share one board. Black moves first. Pieces move one square diagonally forward onto a dark square. Tap a piece, then tap a highlighted square.</p>
+    <ul>
+      <li><strong>Capture</strong> by jumping over an opponent's piece into the empty square beyond. The jumped piece is removed.</li>
+      <li>With <strong>Captures: Forced</strong> (standard rules), if a capture is available you must take it — pieces that can capture glow. Turn it to <strong>Free</strong> for younger kids: captures become optional, and after a jump you may tap <strong>End turn</strong> instead of jumping again.</li>
+      <li><strong>Multi-jumps:</strong> after a capture, if the same piece can jump again, it must keep going (in Free mode, only if you want to).</li>
+      <li>Reach the far row to be <strong>crowned king</strong> ♛. Kings move and capture one square diagonally in any direction.</li>
+      <li>You win by capturing all of your opponent's pieces, or leaving them with no legal move.</li>
+      <li>Edit the player names above the board. <strong>Draw</strong> and <strong>Resign</strong> ask for confirmation first.</li>
+    </ul>
+    <h3>Install on your phone</h3>
+    <ul>
+      <li><strong>Android:</strong> Tap <strong>Install app</strong> when it appears, or open the browser menu and choose <strong>Install app</strong>.</li>
+      <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
+    </ul>
+    <p>Installed, the game opens full-screen and works offline — airport-proof. Your stats stay on this device.</p>
+    <button class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <dialog id="stats-dialog" class="sheet">
+    <h2>Statistics</h2>
+    <div id="stats-body"></div>
+    <button class="btn btn-primary" data-close>Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="src/app.js?v=20261223-check01"></script>
+</body>
+</html>
